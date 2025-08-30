@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Generator - AI Teachers Tool</title>
+    <link rel="stylesheet" href="assessment-generator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-j5JbC2Ls8kRq9byB6wMKHtQ8Yn87rh.png" alt="Technogroup Originator" class="logo">
+                <div class="brand-text">
+                    <h1 class="brand-title">Techno Group Originator</h1>
+                    <p class="brand-subtitle">AI Teachers Tool</p>
+                </div>
+            </div>
+            <button class="launch-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+        </nav>
+    </header>
+
+    <!-- Assessment Generator Section -->
+    <section class="assessment-section">
+        <div class="container">
+            <div class="generator-header">
+                <h1 class="generator-title">Assessment Generator</h1>
+                <p class="generator-subtitle">Create personalized assessments and quizzes with AI-powered question generation</p>
+            </div>
+            
+            <div class="generator-form-container">
+                <form id="assessmentForm" class="generator-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="curriculum">Curriculum *</label>
+                            <select id="curriculum" name="curriculum" required>
+                                <option value="">Select curriculum</option>
+                                <option value="CBSE" selected>CBSE</option>
+                                <option value="ICSE">ICSE</option>
+                                <option value="IB">IB</option>
+                                <option value="Cambridge">Cambridge</option>
+                                <option value="State Board">State Board</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="grade">Grade *</label>
+                            <select id="grade" name="grade" required>
+                                <option value="">Select Grade</option>
+                                <option value="Grade 1">Grade 1</option>
+                                <option value="Grade 2">Grade 2</option>
+                                <option value="Grade 3">Grade 3</option>
+                                <option value="Grade 4">Grade 4</option>
+                                <option value="Grade 5">Grade 5</option>
+                                <option value="Grade 6">Grade 6</option>
+                                <option value="Grade 7">Grade 7</option>
+                                <option value="Grade 8">Grade 8</option>
+                                <option value="Grade 9">Grade 9</option>
+                                <option value="Grade 10" selected>Grade 10</option>
+                                <option value="Grade 11">Grade 11</option>
+                                <option value="Grade 12">Grade 12</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="class_level">Class Level *</label>
+                            <select id="class_level" name="class_level" required>
+                                <option value="">Select Class</option>
+                                <option value="Class I">Class I</option>
+                                <option value="Class II">Class II</option>
+                                <option value="Class III">Class III</option>
+                                <option value="Class IV">Class IV</option>
+                                <option value="Class V">Class V</option>
+                                <option value="Class VI">Class VI</option>
+                                <option value="Class VII">Class VII</option>
+                                <option value="Class VIII">Class VIII</option>
+                                <option value="Class IX">Class IX</option>
+                                <option value="Class X" selected>Class X</option>
+                                <option value="Class XI">Class XI</option>
+                                <option value="Class XII">Class XII</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select Subject</option>
+                                <option value="Mathematics" selected>Mathematics</option>
+                                <option value="Science">Science</option>
+                                <option value="English">English</option>
+                                <option value="History">History</option>
+                                <option value="Geography">Geography</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                                <option value="Literature">Literature</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Economics">Economics</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mcq_count">MCQ Count *</label>
+                            <select id="mcq_count" name="mcq_count" required>
+                                <option value="">Select Count</option>
+                                <option value="3">3 Questions</option>
+                                <option value="5" selected>5 Questions</option>
+                                <option value="10">10 Questions</option>
+                                <option value="15">15 Questions</option>
+                                <option value="20">20 Questions</option>
+                                <option value="25">25 Questions</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="short_question_count">Short Question Count *</label>
+                            <select id="short_question_count" name="short_question_count" required>
+                                <option value="">Select Count</option>
+                                <option value="1">1 Question</option>
+                                <option value="2" selected>2 Questions</option>
+                                <option value="3">3 Questions</option>
+                                <option value="5">5 Questions</option>
+                                <option value="8">8 Questions</option>
+                                <option value="10">10 Questions</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="text_content">Content/Topic Description *</label>
+                            <textarea id="text_content" name="text_content" rows="6" placeholder="Describe the topic, concepts, or content you want to assess. Include specific learning objectives, key terms, or areas of focus..." required></textarea>
+                            <p class="form-help">Be specific about what you want to test. You can also upload a PDF to extract text content.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="pdf_upload">Upload PDF (Optional)</label>
+                            <div class="pdf-upload-container">
+                                <input type="file" id="pdf_upload" name="pdf_upload" accept=".pdf" class="pdf-input">
+                                <label for="pdf_upload" class="pdf-upload-label">
+                                    <span class="upload-icon">📄</span>
+                                    <span class="upload-text">Choose PDF file or drag & drop here</span>
+                                </label>
+                            </div>
+                            <p class="form-help">Upload a PDF to automatically extract text content. The extracted text will be added to your description above.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-generate">
+                            <span class="btn-text">Generate Assessment</span>
+                            <span class="btn-loading" style="display: none;">
+                                <div class="spinner"></div>
+                                Generating...
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generated Assessment Display Section -->
+    <section id="generatedAssessmentSection" class="generated-assessment-section" style="display: none;">
+        <div class="container">
+            <div class="assessment-display-header">
+                <h2 class="assessment-display-title">Generated Assessment</h2>
+                <div class="assessment-actions">
+                    <button class="btn-download" onclick="downloadAssessment()">
+                        <span class="download-icon">📥</span>
+                        Download PDF
+                    </button>
+                    <!-- <button class="btn-back" onclick="">
+                        ← Generate New Assessment
+                    </button> -->
+                </div>
+            </div>
+            
+            <div class="assessment-display-container">
+                <div id="generatedAssessmentContent" class="assessment-content">
+                    <!-- Generated content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-j5JbC2Ls8kRq9byB6wMKHtQ8Yn87rh.png" alt="Technogroup Originator" class="footer-logo">
+                <p class="footer-text">Empowering education through AI innovation</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Techno Group Originator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- PDF.js library for PDF text extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Set PDF.js worker path
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <script src="assessment-generator.js"></script>
+</body>
+</html> 

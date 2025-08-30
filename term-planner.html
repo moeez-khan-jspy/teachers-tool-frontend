@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Term Planner - AI Teachers Tool</title>
+    <link rel="stylesheet" href="term-planner.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-j5JbC2Ls8kRq9byB6wMKHtQ8Yn87rh.png" alt="Technogroup Originator" class="logo">
+                <div class="brand-text">
+                    <h1 class="brand-title">Techno Group Originator</h1>
+                    <p class="brand-subtitle">AI Teachers Tool</p>
+                </div>
+            </div>
+            <button class="launch-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+        </nav>
+    </header>
+
+    <!-- Term Planner Section -->
+    <section class="term-planner-section">
+        <div class="container">
+            <div class="planner-header">
+                <h1 class="planner-title">Term Planner</h1>
+                <p class="planner-subtitle">Generate comprehensive term plans aligned with curriculum standards</p>
+            </div>
+            
+            <div class="planner-form-container">
+                <form id="termPlanForm" class="planner-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="curriculum">Curriculum</label>
+                            <select id="curriculum" name="curriculum" required>
+                                <option value="">Select Curriculum</option>
+                                <option value="UAE KHDA">UAE KHDA</option>
+                                <option value="Common Core">Common Core</option>
+                                <option value="IB PYP">IB PYP</option>
+                                <option value="Cambridge Primary">Cambridge Primary</option>
+                                <option value="National Curriculum UK">National Curriculum UK</option>
+                                <option value="Australian Curriculum">Australian Curriculum</option>
+                                <option value="Canadian Curriculum">Canadian Curriculum</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="grade">Grade Level</label>
+                            <select id="grade" name="grade" required>
+                                <option value="">Select Grade</option>
+                                <option value="Kindergarten">Kindergarten</option>
+                                <option value="Grade 1">Grade 1</option>
+                                <option value="Grade 2">Grade 2</option>
+                                <option value="Grade 3">Grade 3</option>
+                                <option value="Grade 4">Grade 4</option>
+                                <option value="Grade 5">Grade 5</option>
+                                <option value="Grade 6">Grade 6</option>
+                                <option value="Grade 7">Grade 7</option>
+                                <option value="Grade 8">Grade 8</option>
+                                <option value="Grade 9">Grade 9</option>
+                                <option value="Grade 10">Grade 10</option>
+                                <option value="Grade 11">Grade 11</option>
+                                <option value="Grade 12">Grade 12</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select Subject</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="English Language Arts">English Language Arts</option>
+                                <option value="Science">Science</option>
+                                <option value="Social Studies">Social Studies</option>
+                                <option value="History">History</option>
+                                <option value="Geography">Geography</option>
+                                <option value="Art">Art</option>
+                                <option value="Music">Music</option>
+                                <option value="Physical Education">Physical Education</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Arabic">Arabic</option>
+                                <option value="Islamic Studies">Islamic Studies</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="additional_notes">Additional Notes</label>
+                            <textarea id="additional_notes" name="additional_notes" rows="4" placeholder="Describe how the term plan should be structured, any specific requirements, or additional context..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-generate">
+                            <span class="btn-text">Generate Term Plan</span>
+                            <span class="btn-loading" style="display: none;">
+                                <div class="spinner"></div>
+                                Generating...
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Generated Term Plan -->
+    <div id="termPlanModal" class="modal" style="display: none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Generated Term Plan</h2>
+                <div class="modal-actions">
+                    <button class="btn-download" onclick="downloadTermPlan()">
+                        <span class="download-icon">📥</span>
+                        Download PDF
+                    </button>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="generatedPlanContent" class="plan-content">
+                    <!-- Generated content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-j5JbC2Ls8kRq9byB6wMKHtQ8Yn87rh.png" alt="Technogroup Originator" class="footer-logo">
+                <p class="footer-text">Empowering education through AI innovation</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Techno Group Originator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="term-planner.js"></script>
+</body>
+</html> 

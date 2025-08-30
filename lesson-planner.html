@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson Planner - AI Teachers Tool</title>
+    <link rel="stylesheet" href="lesson-planner.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-j5JbC2Ls8kRq9byB6wMKHtQ8Yn87rh.png" alt="Technogroup Originator" class="logo">
+                <div class="brand-text">
+                    <h1 class="brand-title">Techno Group Originator</h1>
+                    <p class="brand-subtitle">AI Teachers Tool</p>
+                </div>
+            </div>
+            <button class="launch-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+        </nav>
+    </header>
+
+    <!-- Lesson Planner Section -->
+    <section class="lesson-planner-section">
+        <div class="container">
+            <div class="planner-header">
+                <h1 class="planner-title">Lesson Planner</h1>
+                <p class="planner-subtitle">Generate comprehensive lesson plans with AI assistance</p>
+            </div>
+
+            <div class="planner-form-container">
+                <form id="lessonForm" class="planner-form">
+                    <div class="form-group">
+                        <label for="pdf_file">Upload PDF Syllabus *</label>
+                        <div class="file-upload-container">
+                            <input type="file" id="pdf_file" name="pdf_file" accept=".pdf" class="file-input" required />
+                            <label for="pdf_file" class="file-upload-label">
+                                <span class="upload-icon">📁</span>
+                                <span class="upload-text">Choose PDF Syllabus</span>
+                            </label>
+                            <div class="file-info" id="fileInfo" style="display: none;">
+                                <span class="file-name" id="fileName"></span>
+                                <button type="button" class="remove-file" id="removeFile">×</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="number_of_classes">Number of Classes</label>
+                            <input type="number" id="number_of_classes" name="number_of_classes" min="1" max="20" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="class_duration">Class Duration</label>
+                            <select id="class_duration" name="class_duration" required>
+                                <option value="">Select duration</option>
+                                <option value="30 minutes">30 minutes</option>
+                                <option value="45 minutes" selected>45 minutes</option>
+                                <option value="60 minutes">60 minutes</option>
+                                <option value="90 minutes">90 minutes</option>
+                                <option value="120 minutes">120 minutes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teaching_style">Teaching Style</label>
+                            <select id="teaching_style" name="teaching_style" required>
+                                <option value="">Select style</option>
+                                <option value="Interactive" selected>Interactive</option>
+                                <option value="Lecture-based">Lecture-based</option>
+                                <option value="Project-based">Project-based</option>
+                                <option value="Discussion-based">Discussion-based</option>
+                                <option value="Hands-on">Hands-on</option>
+                                <option value="Blended">Blended</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="homework_level">Homework Level</label>
+                            <select id="homework_level" name="homework_level" required>
+                                <option value="">Select level</option>
+                                <option value="Light">Light</option>
+                                <option value="Moderate" selected>Moderate</option>
+                                <option value="Heavy">Heavy</option>
+                                <option value="None">None</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-generate">
+                            <span class="btn-text">Generate Lesson Plan</span>
+                            <span class="btn-loading" style="display: none;">
+                                <div class="spinner"></div>
+                                Generating...
+                            </span>
+                        </button>
+                        <button type="button" class="btn-secondary" id="useSampleBtn">Use Sample PDF</button>
+                        <button type="button" class="btn-secondary" id="testDisplayBtn" onclick="testLessonPlanDisplay()">Test Display</button>
+                    </div>
+                </form>
+
+                <!-- Sample PDF Download -->
+                <div class="sample-pdf-section">
+                    <h3>Sample Syllabus PDF</h3>
+                    <p>Don't have a syllabus? Download our sample PDF to test the lesson planner:</p>
+                    <a href="Term Plan - Download.pdf" download class="sample-link">Sample Syllabus PDF</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Generated Plan -->
+    <div id="planModal" class="modal" style="display: none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Generated Lesson Plan</h2>
+                <div class="modal-actions">
+                    <button class="btn-download" id="downloadBtn">
+                        <span class="download-icon">📥</span>
+                        Download PDF
+                    </button>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="planContent" class="plan-content">
+                    <!-- Generated content will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-j5JbC2Ls8kRq9byB6wMKHtQ8Yn87rh.png" alt="Technogroup Originator" class="footer-logo">
+                <p class="footer-text">Empowering education through AI innovation</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Techno Group Originator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="lesson-planner.js"></script>
+</body>
+</html> 
