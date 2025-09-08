@@ -4,12 +4,32 @@ const homeworkModal = document.getElementById('homeworkModal');
 const homeworkContent = document.getElementById('homeworkContent');
 const closeModal = document.getElementById('closeModal');
 const downloadBtn = document.getElementById('downloadBtn');
+const pdfUpload = document.getElementById('pdf_upload');
+const pdfContainer = document.querySelector('.pdf-upload-container');
+
+// PDF.js worker
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+// Track extracted text
+let extractedPdfText = '';
 
 // Event Listeners
 document.addEventListener('DOMContentLoaded', function() {
     homeworkForm.addEventListener('submit', handleFormSubmit);
     closeModal.addEventListener('click', closeHomeworkModal);
     downloadBtn.addEventListener('click', downloadHomework);
+    
+    // PDF Upload Handler
+    if (pdfUpload) {
+        pdfUpload.addEventListener('change', handlePDFUpload);
+    }
+    
+    // Drag and drop for PDF
+    if (pdfContainer) {
+        pdfContainer.addEventListener('dragover', handleDragOver);
+        pdfContainer.addEventListener('dragleave', handleDragLeave);
+        pdfContainer.addEventListener('drop', handleDrop);
+    }
     
     // Close modal when clicking overlay
     homeworkModal.querySelector('.modal-overlay').addEventListener('click', closeHomeworkModal);
@@ -22,7 +42,95 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Handle form submission
+// PDF Upload Functions
+function handlePDFUpload(event) {
+    const file = event.target.files[0];
+    if (file && file.type === 'application/pdf') {
+        extractTextFromPDF(file);
+    } else {
+        showError('Please select a valid PDF file.');
+    }
+}
+
+function handleDragOver(event) {
+    event.preventDefault();
+    pdfContainer.classList.add('dragover');
+}
+
+function handleDragLeave(event) {
+    event.preventDefault();
+    pdfContainer.classList.remove('dragover');
+}
+
+function handleDrop(event) {
+    event.preventDefault();
+    pdfContainer.classList.remove('dragover');
+    
+    const files = event.dataTransfer.files;
+    if (files.length > 0 && files[0].type === 'application/pdf') {
+        pdfUpload.files = files;
+        extractTextFromPDF(files[0]);
+    } else {
+        showError('Please drop a valid PDF file.');
+    }
+}
+
+async function extractTextFromPDF(file) {
+    try {
+        showSuccess('Extracting text from PDF... Please wait.');
+        
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({data: arrayBuffer}).promise;
+        
+        let extractedText = '';
+        
+        for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const textContent = await page.getTextContent();
+            const pageText = textContent.items.map(item => item.str).join(' ');
+            extractedText += pageText + '\n\n';
+        }
+        
+        // Store extracted text
+        extractedPdfText = extractedText.trim();
+        
+        // Add to additional requirements field
+        const additionalReq = document.getElementById('additional_requirements');
+        const currentText = additionalReq.value;
+        const finalText = currentText ? `${currentText}\n\nExtracted from PDF:\n${extractedPdfText}` : extractedPdfText;
+        additionalReq.value = finalText;
+        
+        showSuccess(`PDF text extracted successfully! ${pdf.numPages} page(s) processed.`);
+        
+    } catch (error) {
+        console.error('PDF extraction error:', error);
+        extractedPdfText = '';
+        showError('Failed to extract text from PDF. Please try again or manually type the content.');
+    }
+}
+
+// Function to download sample PDF
+function downloadSamplePDF() {
+    try {
+        // Create a link to download the sample PDF
+        const link = document.createElement('a');
+        link.href = 'Math Trig Syllabus.pdf';
+        link.download = 'Math Trig Syllabus.pdf';
+        
+        // Append to body, click, and remove
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Show success message
+        showSuccess('Sample PDF downloaded! You can now upload it to extract content.');
+        
+    } catch (error) {
+        showError('Failed to download sample PDF. Please try again.');
+    }
+}
+
+// Handle form submission (updated to include PDF text)
 async function handleFormSubmit(e) {
     e.preventDefault();
     console.log('Form submission started');
@@ -40,13 +148,16 @@ async function handleFormSubmit(e) {
     
     try {
         // Get form data
+        const additionalRequirements = document.getElementById('additional_requirements').value || "";
+        
         const formData = {
             curriculum: document.getElementById('curriculum').value,
             subject: document.getElementById('subject').value,
             grade: document.getElementById('grade').value,
             topic: document.getElementById('topic').value,
             difficulty_level: document.getElementById('difficulty_level').value,
-            additional_requirements: document.getElementById('additional_requirements').value || ""
+            additional_requirements: additionalRequirements,
+            pdf_text: extractedPdfText // Include extracted PDF text
         };
         
         console.log('Sending homework generation request:', formData);
@@ -407,6 +518,80 @@ function downloadHomework() {
         printWindow.print();
         printWindow.close();
     }, 500);
+}
+
+// Show success message
+function showSuccess(message) {
+    // Remove existing notifications
+    const existingNotifications = document.querySelectorAll('.notification');
+    existingNotifications.forEach(notification => notification.remove());
+    
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = 'notification notification-success';
+    notification.innerHTML = `
+        <div class="notification-content">
+            <span class="notification-icon">✅</span>
+            <span class="notification-message">${message}</span>
+            <button class="notification-close">&times;</button>
+        </div>
+    `;
+    
+    // Add styles
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #10b981;
+        color: white;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        z-index: 10000;
+        max-width: 400px;
+        animation: slideInRight 0.3s ease;
+    `;
+    
+    // Add notification content styles
+    const content = notification.querySelector('.notification-content');
+    content.style.cssText = `
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    `;
+    
+    // Add close button styles
+    const closeBtn = notification.querySelector('.notification-close');
+    closeBtn.style.cssText = `
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        margin-left: auto;
+        padding: 0;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+    `;
+    
+    closeBtn.addEventListener('click', () => {
+        notification.remove();
+    });
+    
+    // Add to page
+    document.body.appendChild(notification);
+    
+    // Auto-remove after 5 seconds
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.remove();
+        }
+    }, 5000);
 }
 
 // Show error message

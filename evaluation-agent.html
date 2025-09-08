@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation Agent - AI Teachers Tool</title>
+    <link rel="stylesheet" href="evaluation-agent.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-j5JbC2Ls8kRq9byB6wMKHtQ8Yn87rh.png" alt="Technogroup Originator" class="logo">
+                <div class="brand-text">
+                    <h1 class="brand-title">Techno Group Originator</h1>
+                    <p class="brand-subtitle">AI Teachers Tool</p>
+                </div>
+            </div>
+            <button class="launch-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+        </nav>
+    </header>
+
+    <!-- Evaluation Agent Section -->
+    <section class="eval-section">
+        <div class="container">
+            <div class="generator-header">
+                <h1 class="generator-title">Evaluation Agent</h1>
+                <p class="generator-subtitle">Paste student Q&A or upload text to evaluate answers with AI</p>
+            </div>
+
+            <div class="generator-container">
+                <form id="evaluationForm" class="generator-form">
+                    <div class="form-group full-width">
+                        <label for="assessment_data">Assessment Text (Questions and Answers) *</label>
+                        <textarea id="assessment_data" name="assessment_data" rows="12" placeholder="Question 1: ...\nAnswer: ...\n\nQuestion 2: ...\nAnswer: ..." required></textarea>
+                        <p class="form-help">Paste the student's answers exactly as written. Include questions and answers in order.</p>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Upload PDF (Optional)</label>
+                        <div class="pdf-upload-container">
+                            <input type="file" id="pdf_upload_eval" accept=".pdf" class="pdf-input">
+                            <label for="pdf_upload_eval" class="pdf-upload-label">
+                                <span class="upload-icon">📄</span>
+                                <span class="upload-text">Choose PDF file or drag & drop here</span>
+                            </label>
+                        </div>
+                        <p class="form-help">Upload a PDF to automatically extract text into the box above.</p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-generate">
+                            <span class="btn-text">Evaluate</span>
+                            <span class="btn-loading" style="display: none;">
+                                <div class="spinner"></div>
+                                Evaluating...
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Evaluation Result -->
+    <div id="evaluationModal" class="modal" style="display: none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Evaluation Result</h2>
+                <div class="modal-actions">
+                    <button class="btn-download" id="downloadBtn">
+                        <span class="download-icon">📥</span>
+                        Download PDF
+                    </button>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="evaluationContent" class="evaluation-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-j5JbC2Ls8kRq9byB6wMKHtQ8Yn87rh.png" alt="Technogroup Originator" class="footer-logo">
+                <p class="footer-text">Empowering education through AI innovation</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Techno Group Originator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- PDF.js library for PDF text extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+    <script src="evaluation-agent.js"></script>
+</body>
+</html> 

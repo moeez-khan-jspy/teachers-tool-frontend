@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Homework Generator - AI Teachers Tool</title>
     <link rel="stylesheet" href="homework-generator.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- PDF.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
     <!-- Header -->
@@ -105,6 +107,36 @@
                         <textarea id="additional_requirements" name="additional_requirements" rows="4" placeholder="Include word problems, focus on practical applications, specific skills to practice, etc."></textarea>
                     </div>
 
+                    <!-- PDF Upload Section -->
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>Sample PDF Option</label>
+                            <div class="sample-pdf-option">
+                                <span class="sample-icon">📚</span>
+                                <span class="sample-text">Use our sample Math Trig Syllabus PDF</span>
+                                <button type="button" class="btn-sample-pdf" onclick="downloadSamplePDF()">
+                                    <span class="download-icon">📥</span>
+                                    Download Sample PDF
+                                </button>
+                            </div>
+                            <p class="form-help">Download our sample Math Trig Syllabus PDF to use as a reference or upload it back to extract content.</p>
+                        </div>
+                    </div>
+            
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="pdf_upload">Upload PDF (Optional)</label>
+                            <div class="pdf-upload-container">
+                                <input type="file" id="pdf_upload" name="pdf_upload" accept=".pdf" class="pdf-input">
+                                <label for="pdf_upload" class="pdf-upload-label">
+                                    <span class="upload-icon">📄</span>
+                                    <span class="upload-text">Choose PDF file or drag & drop here</span>
+                                </label>
+                            </div>
+                            <p class="form-help">Upload a PDF to automatically extract text content. The extracted text will be added to your additional requirements above.</p>
+                        </div>
+                    </div>
+
                     <div class="form-actions">
                         <button type="submit" class="btn-generate">
                             <span class="btn-text">Generate Homework</span>
@@ -113,8 +145,6 @@
                                 Generating...
                             </span>
                         </button>
-                       
-                       
                     </div>
                 </form>
             </div>

@@ -130,21 +130,18 @@ h1, h2, h3, h4, h5, h6 {
 
 .generator-title {
     font-size: 48px;
-    font-weight: 300;
+    font-weight: 700;
     color: var(--primary-black);
     margin-bottom: 20px;
-    letter-spacing: 0.05em;
-    font-family: 'Dancing Script', 'Brush Script MT', cursive;
-    text-shadow: 
-      2px 2px 4px rgba(0, 0, 0, 0.15),
-      0 0 8px rgba(0, 0, 0, 0.1);
-    transform: rotate(-0.5deg);
+    letter-spacing: -0.02em;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Open Sans", sans-serif;
+    line-height: 1.1;
     transition: all 0.3s ease;
     text-align: center;
 }
 
 .generator-title:hover {
-    transform: rotate(0deg) scale(1.02);
+    transform: scale(1.02);
 }
 
 .generator-subtitle {
